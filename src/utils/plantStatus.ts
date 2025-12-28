@@ -29,3 +29,8 @@ export const getStatusColorClasses = (status: PlantStatus): string => {
       return 'bg-terracotta-100 text-terracotta-800 border-terracotta-200';
   }
 };
+
+export const needsWatering = (plant: Plant): boolean => {
+  const status = calculatePlantStatus(plant);
+  return status === 'Thirsty' || status === 'Overdue';
+};
