@@ -3,30 +3,31 @@ import type { Plant, PlantFormData, SerializedPlant, WateringEvent } from '../ty
 
 const STORAGE_KEY = 'plant-tracker-plants';
 
-export const usePlants = () => {
-  const [plants, setPlants] = useState<Plant[]>([]);
-
-  // Load from localStorage on mount
-  useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) {
-      try {
-        const parsed: SerializedPlant[] = JSON.parse(stored);
-        const deserialized: Plant[] = parsed.map(p => ({
-          ...p,
-          lastWateredDate: new Date(p.lastWateredDate),
-          createdAt: new Date(p.createdAt),
-          wateringHistory: p.wateringHistory.map(event => ({
-            ...event,
-            timestamp: new Date(event.timestamp)
-          }))
-        }));
-        setPlants(deserialized);
-      } catch (error) {
-        console.error('Failed to parse plants from localStorage:', error);
-      }
+// Load initial state from localStorage
+const loadPlantsFromStorage = (): Plant[] => {
+  const stored = localStorage.getItem(STORAGE_KEY);
+  if (stored) {
+    try {
+      const parsed: SerializedPlant[] = JSON.parse(stored);
+      return parsed.map(p => ({
+        ...p,
+        lastWateredDate: new Date(p.lastWateredDate),
+        createdAt: new Date(p.createdAt),
+        wateringHistory: p.wateringHistory.map(event => ({
+          ...event,
+          timestamp: new Date(event.timestamp)
+        }))
+      }));
+    } catch (error) {
+      console.error('Failed to parse plants from localStorage:', error);
+      return [];
     }
-  }, []);
+  }
+  return [];
+};
+
+export const usePlants = () => {
+  const [plants, setPlants] = useState<Plant[]>(loadPlantsFromStorage);
 
   // Save to localStorage whenever plants change
   useEffect(() => {
