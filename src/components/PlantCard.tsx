@@ -1,6 +1,6 @@
 import { Droplet, Edit2, Trash2, Clock } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
-import { Plant } from '../types/plant';
+import type { Plant } from '../types/plant';
 import { PlantStatusBadge } from './PlantStatusBadge';
 import { usePlantStatus } from '../hooks/usePlantStatus';
 import { getDaysUntilWatering } from '../utils/plantStatus';

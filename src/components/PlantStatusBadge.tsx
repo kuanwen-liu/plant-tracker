@@ -1,4 +1,4 @@
-import { PlantStatus } from '../types/plant';
+import type { PlantStatus } from '../types/plant';
 import { getStatusColorClasses } from '../utils/plantStatus';
 
 interface PlantStatusBadgeProps {

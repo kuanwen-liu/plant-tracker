@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
-import { Plant, PlantFormData } from '../types/plant';
+import type { Plant, PlantFormData } from '../types/plant';
 import { PlantGrid } from './PlantGrid';
 import { AddPlantModal } from './modals/AddPlantModal';
 import { EditPlantModal } from './modals/EditPlantModal';

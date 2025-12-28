@@ -1,5 +1,5 @@
 import { Modal } from './Modal';
-import { Plant } from '../../types/plant';
+import type { Plant } from '../../types/plant';
 import { format, formatDistanceToNow } from 'date-fns';
 import { Droplet } from 'lucide-react';
 

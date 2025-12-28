@@ -1,6 +1,6 @@
 import { Modal } from './Modal';
 import { PlantForm } from '../PlantForm';
-import { Plant, PlantFormData } from '../../types/plant';
+import type { Plant, PlantFormData } from '../../types/plant';
 
 interface EditPlantModalProps {
   isOpen: boolean;

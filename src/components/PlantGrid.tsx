@@ -1,4 +1,4 @@
-import { Plant } from '../types/plant';
+import type { Plant } from '../types/plant';
 import { PlantCard } from './PlantCard';
 import { Sprout } from 'lucide-react';
 

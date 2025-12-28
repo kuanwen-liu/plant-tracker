@@ -1,5 +1,5 @@
 import { useState, FormEvent } from 'react';
-import { PlantFormData } from '../types/plant';
+import type { PlantFormData } from '../types/plant';
 
 interface PlantFormProps {
   initialData?: PlantFormData;

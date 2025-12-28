@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Plant, PlantFormData, SerializedPlant, WateringEvent } from '../types/plant';
+import type { Plant, PlantFormData, SerializedPlant, WateringEvent } from '../types/plant';
 
 const STORAGE_KEY = 'plant-tracker-plants';
 

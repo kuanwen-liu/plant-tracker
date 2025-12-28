@@ -1,5 +1,5 @@
 import { differenceInDays } from 'date-fns';
-import { Plant, PlantStatus } from '../types/plant';
+import type { Plant, PlantStatus } from '../types/plant';
 
 export const calculatePlantStatus = (plant: Plant): PlantStatus => {
   const daysSinceWatering = differenceInDays(new Date(), plant.lastWateredDate);
